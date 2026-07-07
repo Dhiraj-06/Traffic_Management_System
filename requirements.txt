@@ -1,0 +1,33 @@
+# ============================================================
+# MARL Traffic Control - Dependencies
+# ============================================================
+
+# Core ML Framework
+torch>=2.0.0
+numpy>=1.24.0
+
+# SUMO Integration
+traci
+libsumo
+
+# Configuration
+PyYAML>=6.0
+
+# Data Handling
+pandas>=2.0.0
+
+# Visualization Dashboard
+streamlit>=1.28.0
+plotly>=5.15.0
+
+# Plotting
+matplotlib>=3.7.0
+
+# Progress bars (optional)
+tqdm>=4.65.0
+
+# Real-time simulation server
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0
+pydantic>=2.0.0

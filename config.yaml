@@ -1,0 +1,75 @@
+# ============================================================
+# Cooperative MARL Traffic Control - Configuration
+# ============================================================
+
+sumo:
+  net_file: "grid_tl.net.xml"
+  route_file: "routes.rou.xml"
+  sumocfg: "simulation_tl.sumocfg"
+  original_net: "grid.net.xml"
+  gui: false
+  max_steps: 3600          # simulation seconds
+  delta_time: 5            # seconds between agent actions
+  yellow_time: 3           # yellow phase duration
+  min_green: 10            # minimum green phase duration
+
+# Traffic-light-controlled intersections (inner grid)
+controlled_intersections:
+  - "B1"
+  - "B2"
+  - "C1"
+  - "C2"
+
+# RL Hyperparameters (PPO)
+ppo:
+  lr: 3.0e-4
+  gamma: 0.99               # discount factor
+  gae_lambda: 0.95           # GAE lambda
+  clip_epsilon: 0.2          # PPO clip parameter
+  entropy_coef: 0.01         # entropy bonus coefficient
+  value_loss_coef: 0.5       # value function loss weight
+  max_grad_norm: 0.5         # gradient clipping
+  ppo_epochs: 4              # PPO update epochs per batch
+  batch_size: 64
+  rollout_length: 128        # steps per rollout before update
+
+# GNN (Graph Attention Network)
+gnn:
+  hidden_dim: 64
+  num_heads: 4
+  num_layers: 2
+  dropout: 0.1
+  use_residual: true
+
+# Communication
+communication:
+  enabled: true
+  hidden_dim: 64
+  gate_threshold: 0.5        # gating threshold
+  use_gating: true           # enable/disable gating
+
+# Agent network architecture
+agent:
+  obs_dim: 20                # per agent observation dimension
+  action_dim: 4              # number of signal phases
+  hidden_dim: 128            # MLP hidden layer size
+  embedding_dim: 64          # output embedding size
+
+# Training
+training:
+  num_episodes: 200
+  eval_interval: 10          # evaluate every N episodes
+  save_interval: 20          # save model every N episodes
+  log_dir: "logs"
+  model_dir: "models"
+  seed: 42
+
+# Robustness
+robustness:
+  sensor_failure_prob: 0.0   # probability of masking sensor input
+  failure_mask_ratio: 0.3    # fraction of features to mask
+
+# Data
+data:
+  traffic_density: "medium"  # low, medium, high
+  num_vehicles: 3600         # vehicles generated per hour
